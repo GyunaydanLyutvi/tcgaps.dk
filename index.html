@@ -162,8 +162,8 @@ footer{margin-top:auto;padding:clamp(72px,14vh,140px) 0 clamp(28px,5vh,56px);col
 <label><input type="radio" name="opgave" value="Fast tur"><span><span data-l="da">Fast tur</span><span data-l="en">Fixed run</span></span></label>
 <label><input type="radio" name="opgave" value="Noget andet"><span><span data-l="da">Noget andet</span><span data-l="en">Something else</span></span></label>
 </fieldset>
-<div class="f"><label for="fra"><span data-l="da">Hentes i</span><span data-l="en">Pick up in</span></label><input id="fra" name="fra" autocomplete="off"></div>
-<div class="f"><label for="til"><span data-l="da">Leveres i</span><span data-l="en">Deliver to</span></label><input id="til" name="til" autocomplete="off"></div>
+<div class="f"><label for="fra"><span data-l="da">Hvor henter vi?</span><span data-l="en">Where do we pick up?</span></label><input id="fra" name="fra" autocomplete="off"></div>
+<div class="f"><label for="til"><span data-l="da">Hvor skal det hen?</span><span data-l="en">Where is it going?</span></label><input id="til" name="til" autocomplete="off"></div>
 <div class="f wide"><label for="besked"><span data-l="da">Hvad skal køres, og hvornår?</span><span data-l="en">What needs moving, and when?</span></label><textarea id="besked" name="besked" rows="3" required aria-describedby="e1"></textarea><p class="err" id="e1" hidden><span data-l="da">Skriv kort, hvad opgaven er.</span><span data-l="en">Tell us briefly what the job is.</span></p></div>
 <div class="f wide"><label for="navn"><span data-l="da">Navn og firma</span><span data-l="en">Name and company</span></label><input id="navn" name="navn" autocomplete="name" required aria-describedby="e2"><p class="err" id="e2" hidden><span data-l="da">Skriv dit navn, så vi ved, hvem vi skal ringe til.</span><span data-l="en">Add your name so we know who to call.</span></p></div>
 <div class="f"><label for="tlf"><span data-l="da">Telefon</span><span data-l="en">Phone</span></label><input id="tlf" name="telefon" type="tel" autocomplete="tel" aria-describedby="e3"></div>
@@ -240,7 +240,7 @@ form.addEventListener('submit',async ev=>{
   const tel=d.telefon.replace(/[^\d+]/g,'').replace(/^00/,'+'),phone=/^\d{8}$/.test(tel)?'+45'+tel:/^45\d{8}$/.test(tel)?'+'+tel:tel;
   const text=(name,value)=>value.trim()?[{type:'text',name,value:value.trim()}]:[];
   const blocks=[{type:'sender',properties:{fullName:d.navn.trim(),...(d.email.trim()&&{email:d.email.trim()}),...(/^\+\d{8,15}$/.test(phone)&&{phone})}},
-    ...text('opgave',d.opgave),...text('hentes_i',d.fra),...text('leveres_i',d.til),...text('besked',d.besked),...text('telefon',d.telefon)];
+    ...text('opgave',d.opgave),...text('hentes_fra',d.fra),...text('leveres_til',d.til),...text('besked',d.besked),...text('telefon',d.telefon)];
   const btn=form.querySelector('button');btn.disabled=true;
   try{const q=await fetch('https://forminit.com/f/'+FORM_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({blocks})});
     if(!q.ok)throw 0;form.hidden=true;$$('.write>h2,.write>p:not(.err)').forEach(e=>e.hidden=true);show('#tak',true);measure();$('#tak').focus()}
