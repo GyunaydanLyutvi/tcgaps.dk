@@ -45,7 +45,7 @@ h1{font-size:clamp(56px,min(10.2vw,21vh),172px);line-height:.96;letter-spacing:-
 .call:hover{background:#fff}
 .foot{color:#c4c4c4;padding-bottom:clamp(24px,5vh,56px)}
 .js .tilt{transform:rotate(0)}.js .load i{transform:scaleX(0)}.js .load b{transform:scale(0)}
-.js.in .tilt{transform:rotate(var(--a,-20deg));transition:transform .8s .25s cubic-bezier(.3,1.7,.5,1)}
+.js.in .tilt{transform:rotate(-20deg);transition:transform .8s .25s cubic-bezier(.3,1.7,.5,1)}
 .js.in .load i{transform:none;transition:transform 1.3s .5s cubic-bezier(.6,0,.2,1)}
 .js.in .load b{transform:none;transition:transform .35s 1.7s cubic-bezier(.3,1.8,.5,1)}
 .js.done .tilt{transition:none}
@@ -73,7 +73,7 @@ h1{font-size:clamp(48px,15.8vw,104px)}
 
 <style>
 .white{background:#fff;color:var(--k)}
-.white .rail{background:#d9d9d9}.white .rail i{position:absolute;inset:0;background:var(--k);transform-origin:50% 0;transform:scaleY(var(--f,1))}
+.white .rail{background:#d9d9d9}.white .rail{clip-path:inset(0)}.white .rail i{position:absolute;inset:0;background:var(--k)}.js .white .rail i{position:fixed;inset:auto calc(var(--rail) - 3px) auto auto;top:0;width:6px;height:150vh;will-change:transform}
 .jobs{padding-block:clamp(88px,15vh,180px) clamp(60px,10vh,120px)}
 .jobs li,.how li,.white h2{margin-right:calc(var(--rail) + 40px - var(--pad))}
 .white h2{font-size:clamp(20px,2.4vw,34px);letter-spacing:-.01em;margin-bottom:clamp(36px,6vh,72px);margin-left:3px}
@@ -118,21 +118,71 @@ h1{font-size:clamp(48px,15.8vw,104px)}
 .end h2{font-size:clamp(24px,3.4vw,48px);line-height:1.12;letter-spacing:-.015em;margin-right:calc(var(--rail) + 40px - var(--pad))}
 .num{display:flex;align-items:center;margin-block:clamp(24px,5vh,56px);min-height:1.1em;font-size:clamp(31px,9.6vw,150px);margin-right:calc(var(--rail) + 40px - var(--pad))}
 .num a{font-weight:800;letter-spacing:-.035em;line-height:1;text-decoration:none;white-space:nowrap;transition:color .3s;margin-left:-.03em}
-.num a:hover,.home .num a{color:var(--hv)}
+.num a:hover,.past .num a{color:var(--hv)}
 .ring{position:absolute;right:calc(var(--rail) - 26px);width:52px;height:52px;border:8px solid #fff;border-radius:50%;translate:0 -50%}
+.write{margin-top:clamp(96px,16vh,180px);margin-right:calc(var(--rail) + 40px - var(--pad))}
+.write h2{margin:0;font-size:clamp(40px,7vw,108px);line-height:1;letter-spacing:-.025em}
+.write>p:not(.err){max-width:44ch;margin-top:18px}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;margin-top:clamp(36px,6vh,64px);max-width:920px}
+.wide,.pick{grid-column:1/-1}
+.f label,legend{display:block;font-weight:800;padding:0}
+.f input,.f textarea{width:100%;display:block;background:none;border:0;border-bottom:4px solid #fff;border-radius:0;color:#fff;font:500 clamp(18px,1.7vw,22px)/1.4 Archivo,Arial,sans-serif;padding:10px 0 12px;min-height:52px;resize:vertical;color-scheme:dark}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--hv)}
+.pick{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.pick legend{margin-bottom:14px}
+.pick label{position:relative;cursor:pointer}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick label>span{display:flex;align-items:center;min-height:48px;padding:0 20px;border:4px solid #fff;font-weight:800}
+.pick label>span span[data-l]{white-space:nowrap}
+.pick input:checked+span{background:#fff;color:var(--k)}.pick input:focus-visible+span{outline:3px solid var(--hv);outline-offset:4px}
+.err{color:#ffb3a8;margin-top:10px;font-weight:500}.err.wide{margin-top:-18px}
+[aria-invalid=true]{border-color:#ffb3a8!important}
+.write>.ok{color:var(--hv);font-weight:800}
+.hp{position:absolute;left:-9999px}
+.send{display:flex;align-items:center;min-height:76px}
+.send button{all:unset;box-sizing:border-box;cursor:pointer;background:var(--hv);color:var(--k);font-weight:800;font-size:clamp(24px,2.4vw,34px);line-height:1.2;padding:.72em 1.3em;text-align:center;position:relative;z-index:3;transition:background .15s}
+.send button:hover{background:#fff}.send button:focus-visible{outline:3px solid #fff;outline-offset:5px}.send button[disabled]{background:#c4c4c4;cursor:progress}
+.note{color:#c4c4c4;font-size:16px}
+.done2{outline:0}.done2 h3{font-size:clamp(48px,9.6vw,150px);color:var(--hv)}.done2 p{max-width:40ch;margin-top:18px}
+[hidden]{display:none!important}
 .end .mail2{font-size:clamp(20px,2.4vw,34px);text-underline-offset:6px;text-decoration-thickness:2px;align-self:start}
 footer{margin-top:auto;padding:clamp(72px,14vh,140px) 0 clamp(28px,5vh,56px);color:#c4c4c4;display:flex;flex-wrap:wrap;gap:6px 32px}
-#dot{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px;border-radius:50%;background:var(--hv);box-shadow:0 0 0 7px var(--k);pointer-events:none;z-index:2;visibility:hidden;will-change:transform}
-@media(max-width:760px){:root{--rail:32px}.num{font-size:clamp(27px,10vw,76px)}.ring{width:40px;height:40px;border-width:6px;right:12px}}
+#dot{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2;visibility:hidden;will-change:transform}
+#dot i{position:absolute;width:110px;height:110px;margin:-55px;border-radius:50%;background:var(--k);will-change:transform}#dot i+i{width:96px;height:96px;margin:-48px;background:var(--hv)}
+@media(max-width:760px){form{grid-template-columns:1fr;gap:28px}.err.wide{margin-top:-12px}.send button{width:100%}:root{--rail:32px}.num{font-size:clamp(27px,10vw,76px)}.ring{width:40px;height:40px;border-width:6px;right:12px}}
 </style>
 <section class="end" id="kontakt">
 <div class="rail" aria-hidden="true"></div>
 <h2><span data-l="da">Ét nummer.<br>Én ansvarlig.</span><span data-l="en">One number.<br>One person responsible.</span></h2>
-<div class="num"><a href="tel:+4525788884">+45 25 78 88 84</a><span class="ring" aria-hidden="true"></span></div>
+<div class="num"><a href="tel:+4525788884">+45 25 78 88 84</a></div>
 <a class="mail2" href="mailto:info@tcgaps.dk">info@tcgaps.dk</a>
+<div class="write" id="skriv">
+<h2><span data-l="da">Eller skriv til os.</span><span data-l="en">Or write to us.</span></h2>
+<p><span data-l="da">Fortæl hvad det er, og hvor det skal hen. Så vender vi tilbage med en pris.</span><span data-l="en">Tell us what it is and where it is going. We get back to you with a price.</span></p>
+<form id="form" novalidate>
+<fieldset class="pick"><legend><span data-l="da">Hvad drejer det sig om?</span><span data-l="en">What is it about?</span></legend>
+<label><input type="radio" name="opgave" value="Det haster" checked><span><span data-l="da">Det haster</span><span data-l="en">Urgent</span></span></label>
+<label><input type="radio" name="opgave" value="Paller"><span><span data-l="da">Paller</span><span data-l="en">Pallets</span></span></label>
+<label><input type="radio" name="opgave" value="Fast tur"><span><span data-l="da">Fast tur</span><span data-l="en">Fixed run</span></span></label>
+<label><input type="radio" name="opgave" value="Noget andet"><span><span data-l="da">Noget andet</span><span data-l="en">Something else</span></span></label>
+</fieldset>
+<div class="f"><label for="fra"><span data-l="da">Hentes i</span><span data-l="en">Pick up in</span></label><input id="fra" name="fra" autocomplete="off"></div>
+<div class="f"><label for="til"><span data-l="da">Leveres i</span><span data-l="en">Deliver to</span></label><input id="til" name="til" autocomplete="off"></div>
+<div class="f wide"><label for="besked"><span data-l="da">Hvad skal køres, og hvornår?</span><span data-l="en">What needs moving, and when?</span></label><textarea id="besked" name="besked" rows="3" required aria-describedby="e1"></textarea><p class="err" id="e1" hidden><span data-l="da">Skriv kort, hvad opgaven er.</span><span data-l="en">Tell us briefly what the job is.</span></p></div>
+<div class="f wide"><label for="navn"><span data-l="da">Navn og firma</span><span data-l="en">Name and company</span></label><input id="navn" name="navn" autocomplete="name" required aria-describedby="e2"><p class="err" id="e2" hidden><span data-l="da">Skriv dit navn, så vi ved, hvem vi skal ringe til.</span><span data-l="en">Add your name so we know who to call.</span></p></div>
+<div class="f"><label for="tlf"><span data-l="da">Telefon</span><span data-l="en">Phone</span></label><input id="tlf" name="telefon" type="tel" autocomplete="tel" aria-describedby="e3"></div>
+<div class="f"><label for="email"><span data-l="da">E-mail</span><span data-l="en">Email</span></label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="e3"></div>
+<p class="err wide" id="e3" hidden><span data-l="da">Skriv et telefonnummer eller en gyldig e-mail, så vi kan svare.</span><span data-l="en">Add a phone number or a valid email so we can answer.</span></p>
+<input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="send wide"><button type="submit"><span data-l="da">Send opgaven</span><span data-l="en">Send the job</span></button></div>
+<p class="note wide"><span data-l="da">Vi bruger kun dine oplysninger til at svare dig.</span><span data-l="en">We only use your details to answer you.</span></p>
+</form>
+<div class="done2" id="tak" role="status" tabindex="-1" hidden><h3><span data-l="da">Vi har den.</span><span data-l="en">We have it.</span></h3><p><span data-l="da">Din besked er sendt. Vi vender tilbage hurtigst muligt. Haster det, så ring.</span><span data-l="en">Your message is sent. We get back to you as soon as we can. If it is urgent, call.</span></p></div>
+<p class="ok" id="klar" role="status" hidden><span data-l="da">Beskeden ligger klar i dit mailprogram. Tryk send der. Åbnede det ikke, så skriv til info@tcgaps.dk eller ring.</span><span data-l="en">Your message is ready in your mail program. Press send there. If it did not open, write to info@tcgaps.dk or call.</span></p>
+<p class="err" id="fejl" role="alert" hidden><span data-l="da">Beskeden blev ikke sendt. Ring på +45 25 78 88 84 eller skriv til info@tcgaps.dk.</span><span data-l="en">The message was not sent. Call +45 25 78 88 84 or write to info@tcgaps.dk.</span></p>
+</div>
+<span class="ring" aria-hidden="true"></span>
 <footer><span>TCG ApS (under stiftelse)</span><span><span data-l="da">Køge, Danmark</span><span data-l="en">Køge, Denmark</span></span></footer>
 </section>
-<div id="dot" aria-hidden="true"></div>
+<div id="dot" aria-hidden="true"><i></i><i></i></div>
 
 <script>
 {
@@ -143,32 +193,34 @@ const setLang=l=>{R.lang=l;try{localStorage.setItem('tcg-lang',l)}catch{}};
 try{const l=localStorage.getItem('tcg-lang');if(l==='en'||l==='da')R.lang=l}catch{}
 $('#lang').addEventListener('click',()=>{setLang(R.lang==='da'?'en':'da');measure()});
 // the load: leaves the hand truck, runs straight down the line, lands beside the number
-const dot=$('#dot'),load=$('#gods'),cart=$('.cart'),ring=$('.ring'),rails=$$('.white .rail'),steps=$$('.how li'),endRail=$('.end .rail');
-let S,E,heroH,max,box=[],marks=[];
+const dot=$('#dot'),[halo,ball]=dot.children,load=$('#gods'),cart=$('.cart'),tilt=$('.cart .tilt'),ring=$('.ring'),fills=$$('.white .rail i'),steps=$$('.how li'),endRail=$('.end .rail');
+let S,E,heroH,max,numY=0,marks=[],lastW=0;
 const mix=(a,b,t)=>a+(b-a)*t,clamp=t=>Math.max(0,Math.min(1,t));
 const at=e=>{const r=e.getBoundingClientRect();return{x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}};
 function measure(){
-  const n=at($('.num')),end=at($('.end'));
+  const n=at($('#form').hidden?$('#tak'):$('.send')),end=at($('.end')),num=at($('.num'));numY=num.y+num.h/2;
   ring.style.top=n.y-end.y+n.h/2+'px';
   const c=at(cart),k=c.w/104,g=at(ring);
   S={x:c.x+(72.64-6)*k,y:c.y+(59.65-10)*k,d:44*k};
   E={x:g.x+g.w/2,y:g.y+g.h/2,d:g.w*.5};
   endRail.style.height=g.y-end.y+1+'px';
-  heroH=$('.hero').offsetHeight;max=Math.max(1,R.scrollHeight-innerHeight);
-  box=rails.map(at);marks=steps.map(e=>at(e).y+30);
-  draw();
+  heroH=$('.hero').offsetHeight;marks=steps.map(e=>at(e).y+30);lastW=innerWidth;
+  range();
 }
+function range(){max=Math.max(1,R.scrollHeight-innerHeight);draw()}
+// The dot and the filled line are fixed to the screen and only drift slowly on it, so they never
+// have to catch up with the page. Everything moves by transform alone: nothing is repainted.
 function draw(){
   if(still.matches)return;
-  const p=clamp(scrollY/max),y=mix(S.y,E.y,p),q=clamp((y-S.y)/Math.max(1,heroH-S.y)),e=q*q*(3-2*q);
-  const x=mix(S.x,E.x,e),d=mix(S.d,E.d,e),off=scrollY>1;
+  const top=Math.max(0,scrollY),p=clamp(top/max),v=mix(S.y,E.y-max,p),y=v+top;
+  const q=clamp((y-S.y)/Math.max(1,heroH-S.y)),e=q*q*(3-2*q),x=mix(S.x,E.x,e),d=mix(S.d,E.d,e),off=top>1;
   dot.style.visibility=off?'visible':'hidden';load.style.visibility=off?'hidden':'visible';
-  dot.style.transform=`translate(${x}px,${y}px) scale(${d/36})`;
-  dot.style.boxShadow=`0 0 0 ${7*36/d}px #111`;
-  R.style.setProperty('--a',mix(-20,0,clamp(q*2.2))+'deg');
-  rails.forEach((r,i)=>r.style.setProperty('--f',clamp((y-box[i].y)/box[i].h)));
+  dot.style.transform=`translate3d(${x}px,${v}px,0)`;
+  ball.style.transform=`scale(${d/96})`;halo.style.transform=`scale(${(d+14)/110})`;
+  if(R.classList.contains('done')&&top<heroH)tilt.style.transform=`rotate(${mix(-20,0,clamp(q*2.2))}deg)`;
+  fills.forEach(f=>f.style.transform=`translate3d(0,calc(${v}px - 100%),0)`);
   steps.forEach((s,i)=>s.classList.toggle('on',y>marks[i]));
-  R.classList.toggle('home',p>.985);
+  R.classList.toggle('past',y>numY);
 }
 if(!still.matches){
   R.classList.add('js');
@@ -176,8 +228,25 @@ if(!still.matches){
   setTimeout(()=>R.classList.add('done'),1200);
 }
 let t=0;addEventListener('scroll',()=>{t||=requestAnimationFrame(()=>{t=0;draw()})},{passive:true});
-new ResizeObserver(measure).observe(document.body);addEventListener('resize',measure);
+new ResizeObserver(measure).observe(document.body);addEventListener('resize',()=>innerWidth===lastW?range():measure());
 document.fonts?.ready.then(measure);measure();
+// the form: sent through a form service when KEY is set, otherwise through the visitor's own mail program
+const KEY='',form=$('#form'),show=(id,on)=>{$(id).hidden=!on};
+const bad=(ids,err,on)=>{show(err,on);ids.forEach(i=>on?$(i).setAttribute('aria-invalid','true'):$(i).removeAttribute('aria-invalid'));return on&&$(ids[0])};
+const check=()=>{const v=n=>form.elements[n].value.trim(),mailOk=/^\S+@\S+\.\S+$/.test(v('email')),telOk=v('telefon').replace(/\D/g,'').length>=8;
+  const e=[bad(['#besked'],'#e1',!v('besked')),bad(['#navn'],'#e2',!v('navn')),bad(['#tlf','#email'],'#e3',v('email')?!mailOk:!telOk)].filter(Boolean);
+  measure();return e[0]};
+let tried=false;form.addEventListener('input',()=>{if(tried)check()});
+form.addEventListener('submit',async ev=>{
+  ev.preventDefault();tried=true;show('#fejl',false);const first=check();if(first){first.focus();return}
+  const d=Object.fromEntries(new FormData(form));if(d.botcheck)return;
+  const subject=`${d.opgave}: ${d.fra||'?'} til ${d.til||'?'} (${d.navn})`;
+  if(!KEY){location.href='mailto:info@tcgaps.dk?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(`${d.besked}\n\nHentes i: ${d.fra}\nLeveres i: ${d.til}\n\n${d.navn}\n${d.telefon}\n${d.email}`);show('#klar',true);measure();return}
+  const btn=form.querySelector('button');btn.disabled=true;
+  try{const q=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject,from_name:'tcgaps.dk',...(d.email&&{replyto:d.email}),...d})});
+    if(!q.ok)throw 0;form.hidden=true;$$('.write>h2,.write>p:not(.err)').forEach(e=>e.hidden=true);show('#tak',true);measure();$('#tak').focus()}
+  catch{show('#fejl',true)}finally{btn.disabled=false;measure()}
+});
 }
 </script>
 </body>
