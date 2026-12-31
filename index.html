@@ -51,9 +51,10 @@ h1{font-size:clamp(56px,min(10.4vw,21vh),180px);line-height:.96;letter-spacing:-
 @media(max-width:760px){
 .top nav{gap:14px}.ring-us{padding:0;width:76px;justify-content:center}.ring-us span{display:none}
 .say{margin-block:clamp(28px,5.2vh,44px) 0;padding:0}h1{font-size:clamp(46px,15.9vw,108px)}
-.cart{position:static;display:block;flex:none;width:min(90vw,42svh);margin:auto -10px auto auto}
-.call{display:block;background:var(--hv);color:var(--k);text-decoration:none;font-weight:800;font-size:27px;line-height:1.2;padding:20px;text-align:center;position:relative;z-index:3}
-.foot{padding-block:16px 22px;font-size:16px}}
+.hero{height:auto;min-height:100svh;max-height:none}
+.cart{position:static;display:block;flex:none;width:clamp(170px,(100svh - 432px)*1.04,min(90vw,440px));margin:auto -10px auto auto}
+.call{display:block;background:var(--hv);color:var(--k);text-decoration:none;font-weight:800;font-size:27px;line-height:1.2;padding:20px;text-align:center;position:relative;z-index:1}
+.foot{padding-block:16px 26px;font-size:16px}}
 </style>
 <header class="top">
 <a class="home" href="#top"><svg class="logo" role="img" aria-label="TCG" viewBox="0 0 476 124"><text x="-4" y="120" font-family="Archivo,Arial,sans-serif" font-weight="800" font-size="164" letter-spacing="-4" fill="#fff">TCG</text><g transform="translate(350 2) scale(1.03) rotate(-20 60 60)"><path d="M22 14H46V88H98V101H33V27H22Z" fill="#fff"/><circle cx="72" cy="64" r="22" fill="#cf0"/></g></svg></a>
@@ -66,7 +67,7 @@ h1{font-size:clamp(56px,min(10.4vw,21vh),180px);line-height:.96;letter-spacing:-
 </div>
 <svg class="cart" aria-hidden="true" viewBox="6 10 104 100"><g class="tilt"><path d="M22 14H46V88H98V101H33V27H22Z" fill="#fff"/><circle id="gods" cx="72" cy="64" r="22" fill="#cf0"/></g></svg>
 <a class="call" href="tel:+4525788884">+45 25 78 88 84</a>
-<p class="foot"><span data-l="da">Kurer- og ekspreskørsel fra Køge.</span><span data-l="en">Courier and express transport from Køge, Denmark.</span></p>
+<p class="foot"><span data-l="da">Kurer- og ekspreskørsel fra Køge.</span><span data-l="en">Courier and express from Køge, Denmark.</span></p>
 </section>
 
 <style>
