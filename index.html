@@ -126,6 +126,7 @@ form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px;ma
 .wide,.pick{grid-column:1/-1}
 .f label,legend{display:block;font-weight:800;padding:0}
 .f input,.f textarea{width:100%;display:block;background:none;border:0;border-bottom:4px solid #fff;border-radius:0;color:#fff;font:500 clamp(18px,1.7vw,22px)/1.4 Archivo,Arial,sans-serif;padding:10px 0 12px;min-height:52px;resize:vertical;color-scheme:dark}
+.tel{display:flex;gap:14px}.tel select{appearance:none;-webkit-appearance:none;flex:none;width:6.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat right 2px center/12px;border:0;border-bottom:4px solid #fff;border-radius:0;color:#fff;font:500 clamp(18px,1.7vw,22px)/1.4 Archivo,Arial,sans-serif;min-height:52px;padding:10px 18px 12px 0;color-scheme:dark}.tel option{background:#111;color:#fff}.tel input{flex:1}.tel select:focus-visible{outline:3px solid var(--hv);outline-offset:3px}
 .f input:focus,.f textarea:focus{outline:0;border-color:var(--hv)}
 .pick{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}.pick legend{margin-bottom:14px}
 .pick label{position:relative;cursor:pointer}.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
@@ -166,9 +167,9 @@ footer{margin-top:auto;padding:clamp(72px,14vh,140px) 0 clamp(28px,5vh,56px);col
 <div class="f"><label for="til"><span data-l="da">Hvor skal det hen?</span><span data-l="en">Where is it going?</span></label><input id="til" name="til" autocomplete="off"></div>
 <div class="f wide"><label for="besked"><span data-l="da">Hvad skal køres, og hvornår?</span><span data-l="en">What needs moving, and when?</span></label><textarea id="besked" name="besked" rows="3" required aria-describedby="e1"></textarea><p class="err" id="e1" hidden><span data-l="da">Skriv kort, hvad opgaven er.</span><span data-l="en">Tell us briefly what the job is.</span></p></div>
 <div class="f wide"><label for="navn"><span data-l="da">Navn og firma</span><span data-l="en">Name and company</span></label><input id="navn" name="navn" autocomplete="name" required aria-describedby="e2"><p class="err" id="e2" hidden><span data-l="da">Skriv dit navn, så vi ved, hvem vi skal ringe til.</span><span data-l="en">Add your name so we know who to call.</span></p></div>
-<div class="f"><label for="tlf"><span data-l="da">Telefon</span><span data-l="en">Phone</span></label><input id="tlf" name="telefon" type="tel" autocomplete="tel" aria-describedby="e3"></div>
+<div class="f"><label for="tlf"><span data-l="da">Telefon</span><span data-l="en">Phone</span></label><div class="tel"><select id="kode" name="kode" aria-label="Landekode / Country code"><option value="+45">DK +45</option><option value="+46">SE +46</option><option value="+47">NO +47</option><option value="+49">DE +49</option><option value="+31">NL +31</option><option value="+32">BE +32</option><option value="+48">PL +48</option><option value="+370">LT +370</option><option value="+43">AT +43</option><option value="+420">CZ +420</option><option value="+33">FR +33</option><option value="+44">GB +44</option><option value="+39">IT +39</option><option value="+34">ES +34</option><option value="+40">RO +40</option><option value="+359">BG +359</option><option value="+90">TR +90</option></select><input id="tlf" name="telefon" type="tel" autocomplete="tel" aria-describedby="e3"></div></div>
 <div class="f"><label for="email"><span data-l="da">E-mail</span><span data-l="en">Email</span></label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="e3"></div>
-<p class="err wide" id="e3" hidden><span data-l="da">Skriv et telefonnummer eller en gyldig e-mail, så vi kan svare.</span><span data-l="en">Add a phone number or a valid email so we can answer.</span></p>
+<p class="err wide" id="e3" hidden><span data-l="da">Skriv et gyldigt telefonnummer eller en e-mail, så vi kan svare.</span><span data-l="en">Add a valid phone number or an email so we can answer.</span></p>
 <input class="hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="send wide"><button type="submit"><span data-l="da">Send opgaven</span><span data-l="en">Send the job</span></button></div>
 <p class="note wide"><span data-l="da">Vi bruger kun dine oplysninger til at svare dig. Beskeden sendes via Forminit og opbevares i EU.</span><span data-l="en">We only use your details to answer you. The message is sent through Forminit and stored in the EU.</span></p>
@@ -229,18 +230,22 @@ new ResizeObserver(measure).observe(document.body);addEventListener('resize',()=
 document.fonts?.ready.then(measure);measure();
 // the form is sent straight to Forminit (data kept in Ireland), which mails it to info@tcgaps.dk
 const FORM_ID='hcuyqlubu9s',form=$('#form'),show=(id,on)=>{$(id).hidden=!on};
+const phone=()=>{let t=form.elements.telefon.value.replace(/[^\d+]/g,'').replace(/^00/,'+');if(!t||/^\+?0*$/.test(t))return'';
+  const code=form.elements.kode.value,cc=code.slice(1);
+  if(t[0]!=='+'){if(t.startsWith(cc)&&t.length>=cc.length+8)t='+'+t;else t=code+(code==='+39'?t:t.replace(/^0/,''))}
+  if(t.startsWith('+45'))return/^\+45\d{8}$/.test(t)?'+45 '+t.slice(3).match(/../g).join(' '):null;
+  return/^\+[1-9]\d{7,14}$/.test(t)?(t.startsWith(code)?code+' '+t.slice(code.length):t):null};
 const bad=(ids,err,on)=>{show(err,on);ids.forEach(i=>on?$(i).setAttribute('aria-invalid','true'):$(i).removeAttribute('aria-invalid'));return on&&$(ids[0])};
-const check=()=>{const v=n=>form.elements[n].value.trim(),mailOk=/^\S+@\S+\.\S+$/.test(v('email')),telOk=v('telefon').replace(/\D/g,'').length>=8;
-  const e=[bad(['#besked'],'#e1',!v('besked')),bad(['#navn'],'#e2',!v('navn')),bad(['#tlf','#email'],'#e3',v('email')?!mailOk:!telOk)].filter(Boolean);
+const check=()=>{const v=n=>form.elements[n].value.trim(),mail=v('email'),mailOk=/^\S+@\S+\.\S+$/.test(mail),tel=phone();
+  const e=[bad(['#besked'],'#e1',!v('besked')),bad(['#navn'],'#e2',!v('navn')),bad(['#tlf','#email'],'#e3',(mail&&!mailOk)||tel===null||(!mail&&!tel))].filter(Boolean);
   measure();return e[0]};
 let tried=false;form.addEventListener('input',()=>{if(tried)check()});
 form.addEventListener('submit',async ev=>{
   ev.preventDefault();tried=true;show('#fejl',false);const first=check();if(first){first.focus();return}
   const d=Object.fromEntries(new FormData(form));if(d.botcheck)return;
-  const tel=d.telefon.replace(/[^\d+]/g,'').replace(/^00/,'+'),phone=/^\d{8}$/.test(tel)?'+45'+tel:/^45\d{8}$/.test(tel)?'+'+tel:tel;
   const text=(name,value)=>value.trim()?[{type:'text',name,value:value.trim()}]:[];
-  const blocks=[{type:'sender',properties:{fullName:d.navn.trim(),...(d.email.trim()&&{email:d.email.trim()}),...(/^\+\d{8,15}$/.test(phone)&&{phone})}},
-    ...text('opgave',d.opgave),...text('hentes_fra',d.fra),...text('leveres_til',d.til),...text('besked',d.besked),...text('telefon',d.telefon)];
+  const blocks=[{type:'sender',properties:{fullName:d.navn.trim(),...(d.email.trim()&&{email:d.email.trim()})}},
+    ...text('opgave',d.opgave),...text('hentes_fra',d.fra),...text('leveres_til',d.til),...text('besked',d.besked),...text('telefon',phone())];
   const btn=form.querySelector('button');btn.disabled=true;
   try{const q=await fetch('https://forminit.com/f/'+FORM_ID,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({blocks})});
     if(!q.ok)throw 0;form.hidden=true;$$('.write>h2,.write>p:not(.err)').forEach(e=>e.hidden=true);show('#tak',true);measure();$('#tak').focus()}
